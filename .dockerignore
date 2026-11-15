@@ -1,0 +1,15 @@
+node_modules
+be/node_modules
+.git
+.gitignore
+.dockerignore
+.env
+.env.*
+be/.env
+be/.env.*
+*.db
+*.db-shm
+*.db-wal
+.vscode
+djo.xml
+test.py
