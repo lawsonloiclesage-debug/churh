@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<livre>
+    <titre>Les Rituels du Mardi</titre>
+    <auteurs>
+        <auteur>
+            <nom>Lawson</nom>
+            <prenom>Loïc</prenom>
+        </auteur>
+        <auteur>
+            <nom>Dubois</nom>
+            <prenom>Claire</prenom>
+        </auteur>
+    </auteurs>
+    <sections>
+        <section>
+            <titre>Une Rencontre Inattendue</titre>
+            <chapitres>
+                <chapitre>
+                    <titre>Le Calme de la Boulangerie</titre>
+                    <paragraphes>
+                        <paragraphe>Comme chaque mardi matin, Thomas poussait la porte de la petite boulangerie du quartier. L'odeur du pain chaud et le doux bruit de la machine à café l'accueillirent instantanément.</paragraphe>
+                        <paragraphe>Il s'installa à sa table habituelle près de la fenêtre, sortit son carnet de croquis et commença à dessiner la façade de l'immeuble d'en face en savourant son espresso.</paragraphe>
+                    </paragraphes>
+                </chapitre>
+                <chapitre>
+                    <titre>L'Aventure de Milo</titre>
+                    <paragraphes>
+                        <paragraphe>En quittant le commerce, un petit chien échappé de sa laisse vint se stopper net devant ses chaussures. C'était Milo, un jeune berger australien plein d'énergie.</paragraphe>
+                        <paragraphe>C'est ainsi que Thomas fit la connaissance de Clara, sa propriétaire, qui venait tout juste d'emménager dans l'immeuble qu'il dessinait depuis des mois.</paragraphe>
+                    </paragraphes>
+                </chapitre>
+            </chapitres>
+        </section>
+        <section>
+            <titre>Les Habitudes Partagées</titre>
+            <chapitres>
+                <chapitre>
+                    <titre>Le Mardi Suivant</titre>
+                    <paragraphes>
+                        <paragraphe>La semaine suivante, la porte de la boulangerie s'ouvrit à nouveau, mais cette fois-ci, Clara entra accompagnée de son carnet de lecture.</paragraphe>
+                        <paragraphe>Élodie, la boulangère, esquissa un sourire complice en voyant Clara s'avancer naturellement vers la table de Thomas.</paragraphe>
+                    </paragraphes>
+                </chapitre>
+                <chapitre>
+                    <titre>Deux Carnets Ouverts</titre>
+                    <paragraphes>
+                        <paragraphe>Ils passèrent la matinée à discuter d'architecture, de livres et des petites habitudes qui rendent les villes agréables à vivre.</paragraphe>
+                        <paragraphe>Le rituel solitaire du mardi matin venait de se transformer en un moment de partage chaleureux, au rythme du café et des esquisses à l'encre noire.</paragraphe>
+                    </paragraphes>
+                </chapitre>
+            </chapitres>
+        </section>
+    </sections>
+</livre>
