@@ -75,16 +75,122 @@ button.send:disabled{opacity:.5;cursor:wait}
 .chart{grid-column:1/-1;margin:20px 0 0}
 .chart h3{margin:0 0 6px;font:800 clamp(1.7rem,4vw,2.8rem)/1 var(--display);letter-spacing:-.04em}
 .chart p{margin:0 0 20px;color:var(--soft)}
-.stairs{height:min(56vw,320px);padding-top:48px;display:flex;align-items:flex-end;gap:3px;border-bottom:3px solid var(--ink)}
-.stairs i{flex:1;min-width:4px;max-width:48px;background:var(--ink);transform-origin:bottom;animation:grow .7s cubic-bezier(.2,.9,.3,1.3) backwards;transition:background .15s}
+.stairs{
+  height:min(56vw,320px);
+  padding-top:54px;
+  display:flex;
+  align-items:flex-end;
+  gap:3px;
+  border-bottom:3px solid var(--ink);
+  background: repeating-linear-gradient(to top, transparent, transparent 46px, var(--rule) 47px);
+  position: relative;
+}
+.stairs i{
+  flex:1;
+  min-width:4px;
+  max-width:48px;
+  background:var(--ink);
+  transform-origin:bottom;
+  animation:grow .65s cubic-bezier(.16,1,.3,1) backwards;
+  transition:transform .18s,background .15s;
+  cursor:pointer;
+  position:relative;
+}
 .stairs i:nth-child(even){background:var(--mustard)}
-.stairs i:hover{background:var(--cone)}
-.stairs i:last-child{background:var(--cone);position:relative}
-.stairs i:last-child::after{content:"🚀";position:absolute;left:50%;top:-40px;font-size:1.8rem;animation:float 1.8s ease-in-out infinite}
-.axis{display:flex;justify-content:space-between;padding-top:8px}
+.stairs i:hover{background:var(--cone)!important;transform:scaleY(1.02)}
+
+/* Sommet actuel du graphe */
+.stairs i:last-child{
+  background:var(--cone);
+  box-shadow:0 0 14px rgba(255,91,20,.35);
+}
+
+/* Point focal néon-brutaliste */
+.stairs i:last-child::before{
+  content:"";
+  position:absolute;
+  top:-5px;
+  left:50%;
+  transform:translateX(-50%);
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--cone);
+  border:2px solid var(--paper);
+  box-shadow:0 0 0 2px var(--ink);
+  z-index:2;
+}
+
+/* Onde radar pulsante moderne */
+.stairs i:last-child::after{
+  content:"";
+  position:absolute;
+  top:-9px;
+  left:50%;
+  transform:translateX(-50%);
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  border:2px solid var(--cone);
+  animation:radar-ping 2.2s cubic-bezier(0,0,.2,1) infinite;
+  pointer-events:none;
+  z-index:1;
+}
+
+/* Balise suspendue avec montant */
+.peak-badge{
+  position:absolute;
+  bottom:calc(100% + 18px);
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--ink);
+  color:var(--paper);
+  font:700 .68rem var(--mono);
+  letter-spacing:.08em;
+  padding:3px 8px;
+  white-space:nowrap;
+  box-shadow:2px 2px 0 rgba(0,0,0,.2);
+  animation:peak-float 2.8s ease-in-out infinite;
+  pointer-events:none;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.peak-badge::after{
+  content:"";
+  position:absolute;
+  top:100%;
+  left:50%;
+  transform:translateX(-50%);
+  border:4px solid transparent;
+  border-top-color:var(--ink);
+}
+
+.stairs-empty{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding-bottom:16px;
+  color:var(--soft);
+}
+.stairs-empty svg{color:var(--cone)}
+
+.axis{display:flex;justify-content:space-between;padding-top:10px}
 @keyframes grow{from{transform:scaleY(0)}}
-@keyframes float{0%,100%{transform:translateX(-50%)}50%{transform:translate(-50%,-9px) rotate(-8deg)}}
-@media(prefers-reduced-motion:reduce){.stairs i,.stairs i::after{animation:none!important}}
+@keyframes radar-ping{
+  0%{transform:translateX(-50%) scale(.6);opacity:1}
+  75%{transform:translateX(-50%) scale(2.3);opacity:0}
+  100%{transform:translateX(-50%) scale(2.5);opacity:0}
+}
+@keyframes peak-float{
+  0%,100%{transform:translate(-50%,0)}
+  50%{transform:translate(-50%,-5px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .stairs i,.stairs i::before,.stairs i::after,.peak-badge{animation:none!important}
+}
 #locked h3{font:800 clamp(2rem,5vw,3rem)/1 var(--display);letter-spacing:-.04em;margin:0 0 12px}
 .closed #fields,.closed #done{display:none!important}
 #admin,#export{background:none;border:2px solid var(--ink);color:inherit;padding:6px 12px;cursor:pointer;font-style:normal;transition:.15s}
@@ -269,8 +375,10 @@ function render() {
   let acc = 0;
   $('stairs').innerHTML = rows.map((r, i) => {
     acc += r.montant;
-    return `<i style="height:${Math.max(3, acc / total * 100)}%;animation-delay:${Math.min(i, 40) * 30}ms" title="${fmt(acc)} F (+${fmt(r.montant)} F)"></i>`;
-  }).join('') || '<span class="mono" style="padding-bottom:12px">Le premier dépôt pose la première marche ✨</span>';
+    const isLast = i === rows.length - 1;
+    const badge = isLast ? `<span class="peak-badge"><span>▲</span> ${fmt(acc)} F</span>` : '';
+    return `<i style="height:${Math.max(3, acc / total * 100)}%;animation-delay:${Math.min(i, 40) * 30}ms" title="${fmt(acc)} F (+${fmt(r.montant)} F)">${badge}</i>`;
+  }).join('') || '<div class="stairs-empty"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M5 8h14"/></svg><span class="mono">Le premier dépôt posera la première marche</span></div>';
   $('axisEnd').textContent = fmt(total) + ' F';
   if (rows.length) $('last').textContent = `Dernier ajout : +${fmt(rows[rows.length - 1].montant)} F. Chaque marche, c’est un dépôt.`;
 }
