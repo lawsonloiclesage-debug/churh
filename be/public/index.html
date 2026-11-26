@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Projet Ados · Nuit Boréale & Lumière de l'Incarnation</title>
-<!-- Typographies Éditoriales Haut de Gamme -->
+<!-- Typographies Architecturales & Suisses de Premier Plan -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Newsreader:ital@0;1&family=Spline+Sans+Mono:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#ece4d3;--ink:#18221d;--soft:#5d6358;--cone:#ff5b14;--mustard:#e3b23c;--rule:rgba(24,34,29,.16);
 --display:'Bricolage Grotesque',sans-serif;--serif:'Newsreader',Georgia,serif;--mono:'Spline Sans Mono',monospace;
@@ -237,57 +237,50 @@ footer{border-top:2px solid var(--ink);padding:28px 0 44px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* ==========================================================================
-   DIRECTION ARTISTIQUE : NUIT BORÉALE & LUMIÈRE DE L'INCARNATION
-   Awwwards / Studio Européen Craft Edition
+   DIRECTION ARTISTIQUE : GIVRE SCULPTURAL & ÉCLAT DE L'AUBE
+   Typographie Suisse & Studios Contemporains (Awwwards Craft)
    Palette :
-     - Fond : Bleu Abysse (#060D1A) & Nuit Polaire (#0C192E)
-     - Glacé : Bleu Glacier (#BAE6FD / #7DD3FC), Blanc Givré (#F0F9FF), Argent (#CBD5E1)
-     - Accent Lumière : Blanc Pur (#FFFFFF) & Reflet Cyan doux (rgba(56, 189, 248, 0.15))
-   Activation / Désactivation :
-     - Attribut data-season="boreal" sur <body>
-     - Retirer cet attribut désactive 100% de la surcouche sans régression
+     - Fond dense : Noir Polaire (#030712) & Bleu Abysse Profond (#081226)
+     - Éclat électrique : Bleu Glacier (#7DD3FC) & Cyan Cristallin (#38BDF8)
+     - Typographie : Blanc Givre Pur (#F8FAFC) & Ardoise Glacée (#1E293B / #94A3B8)
    ========================================================================== */
 
 :root {
-  --boreal-abyss: #060D1A;
-  --boreal-polar: #0C192E;
-  --boreal-surface: rgba(12, 25, 46, 0.72);
-  --boreal-surface-hover: rgba(16, 33, 60, 0.9);
+  --sculpt-black: #030712;
+  --sculpt-abyss: #081226;
+  --sculpt-slate: #1E293B;
+  --sculpt-slate-light: #94A3B8;
+  --sculpt-electric: #38BDF8;
+  --sculpt-cyan: #7DD3FC;
+  --sculpt-frost: #F8FAFC;
+  --sculpt-pure: #FFFFFF;
+  --sculpt-surface: rgba(8, 18, 38, 0.88);
+  --sculpt-border: rgba(125, 211, 252, 0.2);
+  --sculpt-border-bright: rgba(56, 189, 248, 0.65);
   
-  --boreal-glacier: #BAE6FD;
-  --boreal-cyan: #7DD3FC;
-  --boreal-cyan-glow: rgba(125, 211, 252, 0.25);
-  --boreal-frost: #F0F9FF;
-  --boreal-silver: #CBD5E1;
-  --boreal-muted: #8496B0;
-  --boreal-pure: #FFFFFF;
-  
-  --boreal-border: rgba(186, 230, 253, 0.15);
-  --boreal-border-focus: rgba(186, 230, 253, 0.45);
-  
-  --font-editorial: 'Cormorant Garamond', Georgia, serif;
-  --font-modern: 'Plus Jakarta Sans', -apple-system, sans-serif;
-  --font-tech: 'JetBrains Mono', 'Spline Sans Mono', monospace;
+  --font-serif-sculptural: 'Instrument Serif', Georgia, serif;
+  --font-sans-modern: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --font-mono-swiss: 'JetBrains Mono', monospace;
 }
 
 /* Règle maîtresse d'isolation réversible */
-body:not([data-season="boreal"]) .boreal-only {
+body:not([data-season="sculptural"]) .sculpt-only {
   display: none !important;
 }
 
 /* ==========================================================================
-   TRANSFORMATION GLOBALE SOUS LE THÈME BORÉAL
+   TRANSFORMATION GLOBALE SCULPTURALE
    ========================================================================== */
-body[data-season="boreal"] {
-  background: var(--boreal-abyss) radial-gradient(130% 90% at 50% -10%, #0d213f 0%, #060D1A 65%) !important;
-  color: var(--boreal-frost) !important;
-  font-family: var(--font-modern), sans-serif;
+body[data-season="sculptural"] {
+  background: var(--sculpt-black) radial-gradient(140% 100% at 50% -10%, #081832 0%, #030712 60%) !important;
+  color: var(--sculpt-frost) !important;
+  font-family: var(--font-sans-modern), sans-serif;
   overflow-x: hidden;
   position: relative;
 }
 
-/* Canvas de fond : particules de givre & ciel étoilé vivant */
-body[data-season="boreal"] #borealSky {
+/* Canvas du faisceau de lumière polaire & micro-cristaux */
+body[data-season="sculptural"] #sculpturalBeamCanvas {
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -296,63 +289,72 @@ body[data-season="boreal"] #borealSky {
   z-index: 0;
 }
 
-/* Wrap au-dessus du Canvas */
-body[data-season="boreal"] .wrap,
-body[data-season="boreal"] .boreal-topbar {
+/* Conteneur principal au-dessus du canvas */
+body[data-season="sculptural"] .wrap,
+body[data-season="sculptural"] .sculpt-topbar {
   position: relative;
   z-index: 2;
 }
 
-/* Typographie éditoriale pour les grands titres */
-body[data-season="boreal"] h1,
-body[data-season="boreal"] h2,
-body[data-season="boreal"] .boreal-serif {
-  font-family: var(--font-editorial);
-  letter-spacing: -0.025em;
+/* Typographie monumentale et sculptée */
+body[data-season="sculptural"] h1,
+body[data-season="sculptural"] h2,
+body[data-season="sculptural"] .sculpt-serif {
+  font-family: var(--font-serif-sculptural);
+  letter-spacing: -0.035em;
   font-weight: 400;
 }
 
-/* Micro-textes & tags */
-body[data-season="boreal"] .mono,
-body[data-season="boreal"] .boreal-mono {
-  font-family: var(--font-tech);
-  letter-spacing: 0.12em;
+body[data-season="sculptural"] .sculpt-italic {
+  font-family: var(--font-serif-sculptural);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--sculpt-cyan);
 }
 
-/* Navigation givrée épurée */
-body[data-season="boreal"] nav {
-  border-bottom: 1px solid var(--boreal-border) !important;
-  padding: 24px 0;
-  font-family: var(--font-tech);
+/* Éléments monospace de précision suisse */
+body[data-season="sculptural"] .mono,
+body[data-season="sculptural"] .sculpt-mono {
+  font-family: var(--font-mono-swiss);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
-body[data-season="boreal"] nav a {
-  color: var(--boreal-silver);
+
+/* Navigation biseautée et architecturale */
+body[data-season="sculptural"] nav {
+  border-bottom: 1px solid var(--sculpt-border) !important;
+  padding: 24px 0;
+  font-family: var(--font-mono-swiss);
+  font-size: 0.78rem;
+}
+body[data-season="sculptural"] nav a {
+  color: var(--sculpt-slate-light);
   transition: color .2s, text-shadow .2s;
 }
-body[data-season="boreal"] nav a:hover {
-  color: var(--boreal-pure);
-  text-shadow: 0 0 14px rgba(186, 230, 253, 0.6);
+body[data-season="sculptural"] nav a:hover {
+  color: var(--sculpt-frost);
+  text-shadow: 0 0 12px rgba(125, 211, 252, 0.6);
 }
-body[data-season="boreal"] .brand svg {
-  color: var(--boreal-cyan);
-  filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.4));
+body[data-season="sculptural"] .brand svg {
+  color: var(--sculpt-electric);
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
 }
 
 /* ==========================================================================
-   1. TOP BAR D'ANNONCE GLACÉE (MINIMALISTE & FERMABLE)
+   1. BARRE D'ANNONCE HAUTE : VERRE TAILLÉ & CONTRASTE NET
    ========================================================================== */
-body[data-season="boreal"] .boreal-topbar {
-  background: rgba(6, 13, 26, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--boreal-border);
-  color: var(--boreal-frost);
-  font-family: var(--font-tech);
-  font-size: 0.74rem;
-  padding: 9px 18px;
-  transition: transform .3s ease, opacity .3s ease;
+body[data-season="sculptural"] .sculpt-topbar {
+  background: rgba(3, 7, 18, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--sculpt-border);
+  color: var(--sculpt-frost);
+  font-family: var(--font-mono-swiss);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  padding: 10px 20px;
 }
-body[data-season="boreal"] .boreal-topbar-inner {
+body[data-season="sculptural"] .sculpt-topbar-inner {
   max-width: 1100px;
   margin: 0 auto;
   display: flex;
@@ -360,504 +362,432 @@ body[data-season="boreal"] .boreal-topbar-inner {
   justify-content: space-between;
   gap: 16px;
 }
-body[data-season="boreal"] .boreal-topbar-left {
+body[data-season="sculptural"] .sculpt-topbar-content {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
 }
-body[data-season="boreal"] .boreal-star-mini {
-  color: var(--boreal-cyan);
-  animation: boreal-star-twinkle 4s ease-in-out infinite;
-  flex-shrink: 0;
-}
-body[data-season="boreal"] .boreal-topbar-tag {
-  color: var(--boreal-cyan);
-  background: rgba(125, 211, 252, 0.1);
-  border: 1px solid rgba(125, 211, 252, 0.25);
-  padding: 2px 8px;
+body[data-season="sculptural"] .sculpt-chip {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid var(--sculpt-border);
+  color: var(--sculpt-electric);
+  padding: 3px 8px;
   font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.16em;
 }
-body[data-season="boreal"] .boreal-topbar-text {
-  font-family: var(--font-editorial);
-  font-size: 1.05rem;
-  letter-spacing: 0.01em;
-  color: var(--boreal-frost);
+body[data-season="sculptural"] .sculpt-topbar-quote {
+  font-family: var(--font-serif-sculptural);
+  font-size: 1.1rem;
+  letter-spacing: 0;
+  color: var(--sculpt-frost);
 }
-body[data-season="boreal"] .boreal-topbar-cta {
-  background: none;
-  border: 0;
-  color: var(--boreal-glacier);
-  font-family: var(--font-tech);
-  font-size: 0.72rem;
-  font-weight: 500;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  transition: color .2s, text-shadow .2s;
-  padding: 0;
-}
-body[data-season="boreal"] .boreal-topbar-cta:hover {
-  color: #fff;
-  text-shadow: 0 0 10px rgba(186, 230, 253, 0.7);
-}
-body[data-season="boreal"] .boreal-topbar-close {
+body[data-season="sculptural"] .sculpt-topbar-close {
   background: transparent;
   border: 0;
-  color: var(--boreal-muted);
+  color: var(--sculpt-slate-light);
   cursor: pointer;
   padding: 4px;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   transition: color .2s, transform .2s;
 }
-body[data-season="boreal"] .boreal-topbar-close:hover {
-  color: var(--boreal-pure);
+body[data-season="sculptural"] .sculpt-topbar-close:hover {
+  color: #fff;
   transform: scale(1.15);
 }
 
 /* ==========================================================================
-   2. HERO AVEC ÉTOILE GUIDE & HALO RESPIRANT
+   2. HERO SCULPTURAL & TYPOGRAPHIE CINÉTIQUE (MASK REVEAL)
    ========================================================================== */
-body[data-season="boreal"] .hero {
+body[data-season="sculptural"] .hero {
   position: relative;
-  padding: clamp(60px, 11vw, 130px) 0 clamp(40px, 7vw, 90px);
+  padding: clamp(70px, 12vw, 140px) 0 clamp(40px, 7vw, 90px);
 }
 
-/* Halo respirant boréal derrière le titre */
-body[data-season="boreal"] .hero::before {
+/* Faisceau oblique de lumière en arrière-plan */
+body[data-season="sculptural"] .hero::before {
   content: "";
   position: absolute;
-  top: 15%;
-  left: 50%;
-  transform: translate(-50%, -20%);
-  width: min(780px, 95vw);
-  height: min(520px, 75vw);
-  background: radial-gradient(circle at 50% 45%, rgba(125, 211, 252, 0.16) 0%, rgba(56, 189, 248, 0.05) 45%, transparent 72%);
+  top: -10%;
+  left: 20%;
+  width: min(850px, 100vw);
+  height: min(600px, 80vw);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14) 0%, rgba(125, 211, 252, 0.04) 45%, transparent 70%);
+  transform: rotate(-14deg);
   pointer-events: none;
   z-index: -1;
-  filter: blur(40px);
-  animation: boreal-aura-breathe 8s ease-in-out infinite alternate;
+  filter: blur(50px);
 }
 
-/* Badge Guide de l'Avent */
-body[data-season="boreal"] .boreal-guide-badge {
+/* Badge architectural */
+body[data-season="sculptural"] .sculpt-badge {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 22px;
-  padding: 6px 14px;
-  border: 1px solid var(--boreal-border);
-  background: rgba(12, 25, 46, 0.7);
-  backdrop-filter: blur(8px);
-  color: var(--boreal-frost);
+  margin-bottom: 24px;
+  padding: 6px 16px;
+  border: 1px solid var(--sculpt-border);
+  background: rgba(8, 18, 38, 0.8);
   font-size: 0.72rem;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  border-radius: 9999px;
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.1);
-}
-body[data-season="boreal"] .boreal-guide-star {
-  color: var(--boreal-cyan);
-  animation: boreal-star-pulse 3.5s ease-in-out infinite;
+  color: var(--sculpt-cyan);
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.15);
 }
 
-/* Titre Hero architectural et aérien */
-body[data-season="boreal"] h1 {
-  font-family: var(--font-editorial);
-  font-size: clamp(4.2rem, 15vw, 11rem);
-  font-weight: 300;
-  line-height: 0.88;
-  letter-spacing: -0.04em;
-  color: var(--boreal-pure);
+/* Bannière de verset tranchante */
+body[data-season="sculptural"] .verse-banner {
+  background: rgba(8, 18, 38, 0.85) !important;
+  color: var(--sculpt-frost) !important;
+  border: 1px solid var(--sculpt-border) !important;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.6) !important;
 }
-body[data-season="boreal"] h1 span {
+body[data-season="sculptural"] .verse-banner svg {
+  color: var(--sculpt-electric) !important;
+}
+
+/* Typographie cinétique avec Mask Reveal */
+body[data-season="sculptural"] h1 {
+  font-family: var(--font-serif-sculptural);
+  font-size: clamp(4.4rem, 16vw, 12rem);
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  color: var(--sculpt-pure);
+  margin: 0;
+}
+body[data-season="sculptural"] .sculpt-mask-wrap {
+  overflow: hidden;
   display: block;
 }
-body[data-season="boreal"] h1 span+span {
-  font-family: var(--font-editorial);
+body[data-season="sculptural"] .sculpt-mask-text {
+  display: inline-block;
+  transform: translateY(115%);
+  animation: sculpt-mask-reveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+body[data-season="sculptural"] .sculpt-mask-text.delay-1 {
+  animation-delay: 0.12s;
+}
+body[data-season="sculptural"] .sculpt-mask-text.delay-2 {
+  animation-delay: 0.28s;
   font-style: italic;
-  font-weight: 300;
-  background: linear-gradient(135deg, #FFFFFF 30%, #BAE6FD 80%, #7DD3FC 100%);
+  background: linear-gradient(135deg, #FFFFFF 20%, #7DD3FC 80%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  margin-left: clamp(0px, 12vw, 160px);
-  filter: drop-shadow(0 0 25px rgba(125, 211, 252, 0.25));
+  margin-left: clamp(0px, 12vw, 170px);
+}
+@keyframes sculpt-mask-reveal {
+  to { transform: translateY(0%); }
 }
 
-/* Lede poétique */
-body[data-season="boreal"] .lede {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+/* Sous-titre à tension visuelle forte */
+body[data-season="sculptural"] .lede {
+  font-family: var(--font-serif-sculptural);
+  font-style: normal;
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
   line-height: 1.25;
-  color: var(--boreal-glacier);
-  max-width: 18em;
+  color: var(--sculpt-frost);
+  max-width: 20em;
   margin-top: 36px;
 }
-
-/* Bannière de verset initiale stylisée */
-body[data-season="boreal"] .verse-banner {
-  background: rgba(12, 25, 46, 0.8) !important;
-  color: var(--boreal-glacier) !important;
-  border: 1px solid var(--boreal-border) !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
-}
-body[data-season="boreal"] .verse-banner svg {
-  color: var(--boreal-cyan) !important;
+body[data-season="sculptural"] .lede em {
+  font-style: italic;
+  color: var(--sculpt-cyan);
 }
 
 /* ==========================================================================
-   3. ENCART D'ESPÉRANCE & VERSET BORÉAL
+   3. SÉPARATEUR ARCHITECTURAL AVEC ÉTOILE EN ROTATION SCROLL
    ========================================================================== */
-body[data-season="boreal"] .boreal-callout {
-  margin: clamp(40px, 8vw, 90px) 0 clamp(60px, 9vw, 110px);
-  background: radial-gradient(600px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), rgba(186, 230, 253, 0.08), transparent 50%), rgba(12, 25, 46, 0.85);
-  border: 1px solid var(--boreal-border);
-  border-left: 3px solid var(--boreal-cyan);
-  padding: clamp(32px, 5vw, 54px);
-  position: relative;
-  overflow: hidden;
-  backdrop-filter: blur(14px);
-}
-body[data-season="boreal"] .boreal-callout-watermark {
-  position: absolute;
-  top: -10px;
-  right: 20px;
-  color: var(--boreal-cyan);
-  opacity: 0.07;
-  pointer-events: none;
-}
-body[data-season="boreal"] .boreal-verse-quote {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-size: clamp(1.4rem, 3.2vw, 2.1rem);
-  line-height: 1.35;
-  color: var(--boreal-pure);
-  margin: 0 0 18px;
-  letter-spacing: 0.01em;
-}
-body[data-season="boreal"] .boreal-callout-p {
-  color: var(--boreal-silver);
-  font-size: 1.15rem;
-  line-height: 1.6;
-  max-width: 50em;
-  margin: 0 0 28px;
-}
-body[data-season="boreal"] .boreal-action-row {
+body[data-season="sculptural"] .sculpt-divider {
   display: flex;
   align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin: clamp(40px, 7vw, 80px) 0;
+  width: 100%;
 }
-body[data-season="boreal"] .boreal-btn-primary {
-  background: linear-gradient(135deg, #BAE6FD 0%, #7DD3FC 100%);
-  color: #060D1A;
+body[data-season="sculptural"] .sculpt-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sculpt-border), transparent);
+}
+body[data-season="sculptural"] .sculpt-divider-star {
+  color: var(--sculpt-cyan);
+  flex-shrink: 0;
+  transform: rotate(var(--scroll-rot, 0deg));
+  transition: transform 0.1s linear;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.6));
+}
+
+/* ==========================================================================
+   4. MANIFESTE & ENCART D'ESPÉRANCE : VERRE TAILLÉ & PRISME
+   ========================================================================== */
+body[data-season="sculptural"] .sculpt-manifesto {
+  background: var(--sculpt-surface);
+  border: 1px solid var(--sculpt-border);
+  padding: clamp(36px, 6vw, 60px);
+  position: relative;
+  overflow: hidden;
+  margin: clamp(50px, 8vw, 100px) 0;
+  box-shadow: 0 20px 50px rgba(3, 7, 18, 0.8);
+}
+body[data-season="sculptural"] .sculpt-manifesto::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--sculpt-electric), transparent);
+}
+
+/* Effet Prisme : bordure 1px illuminée au survol */
+body[data-season="sculptural"] .sculpt-prism-card {
+  position: relative;
+  background: radial-gradient(450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(56, 189, 248, 0.12), transparent 45%), var(--sculpt-surface);
+  border: 1px solid var(--sculpt-border);
+  transition: border-color .25s, box-shadow .25s, transform .25s;
+}
+body[data-season="sculptural"] .sculpt-prism-card:hover {
+  border-color: var(--sculpt-border-bright);
+  box-shadow: 0 14px 40px rgba(3, 7, 18, 0.85), 0 0 30px rgba(56, 189, 248, 0.2);
+  transform: translateY(-3px);
+}
+
+body[data-season="sculptural"] .sculpt-manifesto-quote {
+  font-family: var(--font-serif-sculptural);
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  line-height: 1.15;
+  color: var(--sculpt-pure);
+  margin: 0 0 24px;
+}
+body[data-season="sculptural"] .sculpt-manifesto-quote em {
+  font-style: italic;
+  color: var(--sculpt-cyan);
+}
+body[data-season="sculptural"] .sculpt-manifesto-p {
+  color: var(--sculpt-slate-light);
+  font-size: 1.15rem;
+  line-height: 1.65;
+  max-width: 52em;
+  margin: 0 0 32px;
+}
+body[data-season="sculptural"] .sculpt-btn-primary {
+  background: linear-gradient(135deg, #F8FAFC 0%, #BAE6FD 100%);
+  color: #030712;
   border: 0;
-  font-family: var(--font-modern);
+  font-family: var(--font-sans-modern);
   font-size: 0.95rem;
   font-weight: 700;
-  padding: 14px 26px;
+  letter-spacing: 0.02em;
+  padding: 15px 28px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  transition: transform .2s, box-shadow .2s, filter .2s;
-  box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+  gap: 12px;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 6px 25px rgba(56, 189, 248, 0.35);
 }
-body[data-season="boreal"] .boreal-btn-primary:hover {
+body[data-season="sculptural"] .sculpt-btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 30px rgba(56, 189, 248, 0.5);
-  filter: brightness(1.05);
+  box-shadow: 0 10px 35px rgba(56, 189, 248, 0.55);
 }
-body[data-season="boreal"] .boreal-btn-secondary {
-  background: none;
+body[data-season="sculptural"] .sculpt-btn-secondary {
+  background: transparent;
   border: 0;
-  color: var(--boreal-glacier);
-  font-family: var(--font-tech);
+  border-bottom: 1px solid var(--sculpt-border);
+  color: var(--sculpt-cyan);
+  font-family: var(--font-mono-swiss);
   font-size: 0.78rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  cursor: pointer;
   padding: 8px 0;
-  border-bottom: 1px solid rgba(186, 230, 253, 0.4);
+  cursor: pointer;
   transition: color .2s, border-color .2s;
 }
-body[data-season="boreal"] .boreal-btn-secondary:hover {
+body[data-season="sculptural"] .sculpt-btn-secondary:hover {
   color: #fff;
   border-color: #fff;
 }
 
 /* ==========================================================================
-   5. HARMONISATION DES ÉLÉMENTS DU SITE EXISTANT
+   5. HARMONISATION CHIRURGICALE DU SITE EXISTANT
    ========================================================================== */
-body[data-season="boreal"] .intro article {
-  border-left: 2px solid var(--boreal-border);
-  padding-left: 20px;
+body[data-season="sculptural"] .intro article {
+  border-left: 2px solid var(--sculpt-electric);
+  padding-left: 24px;
 }
-body[data-season="boreal"] .intro p {
-  color: var(--boreal-silver);
+body[data-season="sculptural"] .intro p {
+  color: var(--sculpt-slate-light);
   font-size: 1.25rem;
 }
 
-body[data-season="boreal"] .launch-card {
-  background: var(--boreal-surface) !important;
-  color: var(--boreal-frost) !important;
-  border: 1px solid var(--boreal-border) !important;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4) !important;
-  backdrop-filter: blur(12px);
+body[data-season="sculptural"] .launch-card {
+  background: var(--sculpt-surface) !important;
+  color: var(--sculpt-frost) !important;
+  border: 1px solid var(--sculpt-border) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6) !important;
 }
-body[data-season="boreal"] .pill {
-  background: rgba(125, 211, 252, 0.15) !important;
-  color: var(--boreal-cyan) !important;
-  border: 1px solid var(--boreal-border) !important;
+body[data-season="sculptural"] .pill {
+  background: rgba(56, 189, 248, 0.15) !important;
+  color: var(--sculpt-electric) !important;
+  border: 1px solid var(--sculpt-border) !important;
 }
-body[data-season="boreal"] .verse-tag {
-  color: var(--boreal-muted) !important;
-  border-bottom-color: var(--boreal-border) !important;
+body[data-season="sculptural"] .verse-tag {
+  color: var(--sculpt-slate-light) !important;
+  border-bottom-color: var(--sculpt-border) !important;
 }
-body[data-season="boreal"] .launch-card h2 {
-  font-family: var(--font-editorial) !important;
-  color: var(--boreal-pure) !important;
-  font-weight: 300;
+body[data-season="sculptural"] .launch-card h2 {
+  font-family: var(--font-serif-sculptural) !important;
+  color: var(--sculpt-pure) !important;
+  font-weight: 400;
 }
-body[data-season="boreal"] .launch-card h2 em {
-  color: var(--boreal-glacier) !important;
+body[data-season="sculptural"] .launch-card h2 em {
+  color: var(--sculpt-cyan) !important;
 }
-body[data-season="boreal"] .launch-encourage {
-  border-left-color: var(--boreal-cyan) !important;
+body[data-season="sculptural"] .launch-encourage {
+  border-left-color: var(--sculpt-electric) !important;
   background: rgba(56, 189, 248, 0.08) !important;
-  color: var(--boreal-frost) !important;
+  color: var(--sculpt-frost) !important;
 }
-body[data-season="boreal"] .faith-badges {
-  border-top-color: var(--boreal-border) !important;
+body[data-season="sculptural"] .faith-badges {
+  border-top-color: var(--sculpt-border) !important;
 }
-body[data-season="boreal"] .faith-badge {
-  background: rgba(12, 25, 46, 0.5) !important;
-  color: var(--boreal-frost) !important;
-  border: 1px solid var(--boreal-border) !important;
+body[data-season="sculptural"] .faith-badge {
+  background: rgba(8, 18, 38, 0.7) !important;
+  color: var(--sculpt-frost) !important;
+  border: 1px solid var(--sculpt-border) !important;
   box-shadow: none !important;
   transition: all .2s;
 }
-body[data-season="boreal"] .faith-badge:hover {
-  border-color: var(--boreal-border-focus) !important;
+body[data-season="sculptural"] .faith-badge:hover {
+  border-color: var(--sculpt-border-bright) !important;
   transform: translateY(-3px) !important;
-  box-shadow: 0 8px 25px rgba(6, 13, 26, 0.6) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7) !important;
 }
-body[data-season="boreal"] .faith-badge svg {
-  color: var(--boreal-cyan) !important;
+body[data-season="sculptural"] .faith-badge svg {
+  color: var(--sculpt-electric) !important;
 }
 
 /* Équipes */
-body[data-season="boreal"] .teams ul {
-  border-top: 1px solid var(--boreal-border) !important;
+body[data-season="sculptural"] .teams ul {
+  border-top: 1px solid var(--sculpt-border) !important;
 }
-body[data-season="boreal"] .teams li {
-  border-bottom: 1px solid var(--boreal-border) !important;
+body[data-season="sculptural"] .teams li {
+  border-bottom: 1px solid var(--sculpt-border) !important;
 }
-body[data-season="boreal"] .teams li:hover {
-  background: linear-gradient(90deg, var(--boreal-cyan) 4px, rgba(12, 25, 46, 0.5) 4px) !important;
+body[data-season="sculptural"] .teams li:hover {
+  background: linear-gradient(90deg, var(--sculpt-electric) 4px, rgba(8, 18, 38, 0.6) 4px) !important;
 }
-body[data-season="boreal"] .teams h3 {
-  color: var(--boreal-pure) !important;
+body[data-season="sculptural"] .teams h3 {
+  color: var(--sculpt-pure) !important;
 }
-body[data-season="boreal"] .teams p {
-  color: var(--boreal-silver) !important;
+body[data-season="sculptural"] .teams p {
+  color: var(--sculpt-slate-light) !important;
 }
 
 /* Formulaire de don existant */
-body[data-season="boreal"] form {
-  background: var(--boreal-surface) !important;
-  color: var(--boreal-frost) !important;
-  border: 1px solid var(--boreal-border) !important;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5) !important;
-  backdrop-filter: blur(12px);
+body[data-season="sculptural"] form {
+  background: var(--sculpt-surface) !important;
+  color: var(--sculpt-frost) !important;
+  border: 1px solid var(--sculpt-border) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7) !important;
   rotate: 0deg !important;
 }
-body[data-season="boreal"] .warn mark {
-  background: rgba(125, 211, 252, 0.2) !important;
-  color: var(--boreal-cyan) !important;
+body[data-season="sculptural"] .warn mark {
+  background: rgba(56, 189, 248, 0.2) !important;
+  color: var(--sculpt-electric) !important;
 }
-body[data-season="boreal"] input[type=text],
-body[data-season="boreal"] input[type=number] {
-  border-bottom: 1px solid var(--boreal-border) !important;
-  color: var(--boreal-pure) !important;
+body[data-season="sculptural"] input[type=text],
+body[data-season="sculptural"] input[type=number] {
+  border-bottom: 1px solid var(--sculpt-border) !important;
+  color: var(--sculpt-pure) !important;
 }
-body[data-season="boreal"] input:focus {
-  border-bottom-color: var(--boreal-cyan) !important;
-  background: rgba(186, 230, 253, 0.05) !important;
+body[data-season="sculptural"] input:focus {
+  border-bottom-color: var(--sculpt-electric) !important;
+  background: rgba(56, 189, 248, 0.06) !important;
 }
-body[data-season="boreal"] button.send {
-  background: linear-gradient(135deg, #BAE6FD 0%, #7DD3FC 100%) !important;
-  color: #060D1A !important;
+body[data-season="sculptural"] button.send {
+  background: linear-gradient(135deg, #F8FAFC 0%, #7DD3FC 100%) !important;
+  color: #030712 !important;
   border: 0 !important;
-  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.3) !important;
+  box-shadow: 0 6px 25px rgba(56, 189, 248, 0.35) !important;
 }
-body[data-season="boreal"] button.send:hover {
+body[data-season="sculptural"] button.send:hover {
   transform: translateY(-2px) !important;
-  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.5) !important;
+  box-shadow: 0 10px 35px rgba(56, 189, 248, 0.6) !important;
 }
 
 /* Graphique escalier */
-body[data-season="boreal"] .stairs {
-  border-bottom: 2px solid var(--boreal-border) !important;
-  background: repeating-linear-gradient(to top, transparent, transparent 46px, rgba(186, 230, 253, 0.06) 47px) !important;
+body[data-season="sculptural"] .stairs {
+  border-bottom: 2px solid var(--sculpt-border) !important;
+  background: repeating-linear-gradient(to top, transparent, transparent 46px, rgba(125, 211, 252, 0.05) 47px) !important;
 }
-body[data-season="boreal"] .stairs i {
-  background: #1e3a5f !important;
+body[data-season="sculptural"] .stairs i {
+  background: #112240 !important;
 }
-body[data-season="boreal"] .stairs i:nth-child(even) {
-  background: #2b5486 !important;
+body[data-season="sculptural"] .stairs i:nth-child(even) {
+  background: #1d355d !important;
 }
-body[data-season="boreal"] .stairs i:last-child {
-  background: var(--boreal-cyan) !important;
-  box-shadow: 0 0 20px rgba(125, 211, 252, 0.6) !important;
+body[data-season="sculptural"] .stairs i:last-child {
+  background: var(--sculpt-electric) !important;
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.7) !important;
 }
-body[data-season="boreal"] .stairs i:last-child::before {
-  background: var(--boreal-cyan) !important;
-  border-color: #060D1A !important;
-  box-shadow: 0 0 0 2px var(--boreal-cyan) !important;
+body[data-season="sculptural"] .stairs i:last-child::before {
+  background: var(--sculpt-electric) !important;
+  border-color: #030712 !important;
+  box-shadow: 0 0 0 2px var(--sculpt-electric) !important;
 }
-body[data-season="boreal"] .stairs i:last-child::after {
-  border-color: var(--boreal-cyan) !important;
+body[data-season="sculptural"] .stairs i:last-child::after {
+  border-color: var(--sculpt-electric) !important;
 }
-body[data-season="boreal"] .peak-badge {
-  background: var(--boreal-surface) !important;
-  border: 1px solid var(--boreal-cyan) !important;
-  color: var(--boreal-frost) !important;
+body[data-season="sculptural"] .peak-badge {
+  background: var(--sculpt-surface) !important;
+  border: 1px solid var(--sculpt-electric) !important;
+  color: var(--sculpt-frost) !important;
 }
-body[data-season="boreal"] .peak-badge::after {
-  border-top-color: var(--boreal-cyan) !important;
+body[data-season="sculptural"] .peak-badge::after {
+  border-top-color: var(--sculpt-electric) !important;
 }
 
 /* Footer */
-body[data-season="boreal"] footer {
-  border-top: 1px solid var(--boreal-border) !important;
-  color: var(--boreal-muted) !important;
+body[data-season="sculptural"] footer {
+  border-top: 1px solid var(--sculpt-border) !important;
+  color: var(--sculpt-slate-light) !important;
 }
-body[data-season="boreal"] #admin,
-body[data-season="boreal"] #export {
-  border: 1px solid var(--boreal-border) !important;
-  color: var(--boreal-silver) !important;
+body[data-season="sculptural"] #admin,
+body[data-season="sculptural"] #export {
+  border: 1px solid var(--sculpt-border) !important;
+  color: var(--sculpt-slate-light) !important;
 }
-body[data-season="boreal"] #admin:hover,
-body[data-season="boreal"] #export:hover {
-  background: rgba(186, 230, 253, 0.1) !important;
+body[data-season="sculptural"] #admin:hover,
+body[data-season="sculptural"] #export:hover {
+  background: rgba(56, 189, 248, 0.12) !important;
   color: #fff !important;
 }
 
-/* Modale de prière / célébrations */
-body[data-season="boreal"] .boreal-dialog {
-  background: rgba(8, 16, 32, 0.94);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--boreal-border-focus);
-  color: var(--boreal-frost);
-  max-width: 520px;
-  width: calc(100% - 32px);
-  padding: 0;
-  margin: auto;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(56, 189, 248, 0.15);
-}
-body[data-season="boreal"] .boreal-dialog::backdrop {
-  background: rgba(3, 7, 15, 0.75);
-  backdrop-filter: blur(6px);
-}
-body[data-season="boreal"] .boreal-dialog-head {
-  padding: 18px 24px;
-  border-bottom: 1px solid var(--boreal-border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-body[data-season="boreal"] .boreal-dialog-head h3 {
-  margin: 0;
-  font-family: var(--font-editorial);
-  font-size: 1.5rem;
-  color: var(--boreal-pure);
-  font-weight: 400;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-body[data-season="boreal"] .boreal-dialog-body {
-  padding: 26px 24px;
-}
-body[data-season="boreal"] .boreal-dialog textarea {
-  width: 100%;
-  background: rgba(12, 25, 46, 0.6);
-  border: 1px solid var(--boreal-border);
-  color: var(--boreal-frost);
-  font-family: var(--font-modern);
-  font-size: 1rem;
-  padding: 14px;
-  margin: 12px 0;
-  outline: none;
-  resize: vertical;
-  min-height: 100px;
-  transition: border-color .2s;
-}
-body[data-season="boreal"] .boreal-dialog textarea:focus {
-  border-color: var(--boreal-cyan);
-}
-
-/* ==========================================================================
-   6. ANIMATIONS CLÉS & SCROLL REVEAL (60 FPS)
-   ========================================================================== */
-@keyframes boreal-aura-breathe {
-  0% { transform: translate(-50%, -20%) scale(0.92); opacity: 0.65; }
-  100% { transform: translate(-50%, -18%) scale(1.08); opacity: 1; }
-}
-@keyframes boreal-star-pulse {
-  0%, 100% { opacity: 0.7; transform: scale(0.95); filter: drop-shadow(0 0 6px rgba(186, 230, 253, 0.5)); }
-  50% { opacity: 1; transform: scale(1.15); filter: drop-shadow(0 0 16px rgba(125, 211, 252, 0.9)); }
-}
-@keyframes boreal-star-twinkle {
-  0%, 100% { opacity: 0.5; transform: rotate(0deg); }
-  50% { opacity: 1; transform: rotate(90deg); filter: drop-shadow(0 0 8px rgba(186, 230, 253, 0.8)); }
-}
-
-/* Scroll reveal cinématique */
-.boreal-reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  filter: blur(6px);
-  transition: opacity .8s cubic-bezier(0.16, 1, 0.3, 1), transform .8s cubic-bezier(0.16, 1, 0.3, 1), filter .8s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform, filter;
-}
-.boreal-reveal.revealed {
-  opacity: 1;
-  transform: translateY(0);
-  filter: blur(0);
-}
-
 @media(prefers-reduced-motion: reduce) {
-  .hero::before, .boreal-guide-star, .boreal-star-mini { animation: none !important; }
-  .boreal-reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .hero::before, .sculpt-divider-star { animation: none !important; transform: none !important; }
+  .sculpt-mask-text { transform: none !important; animation: none !important; }
 }
 </style>
 </head>
-<body data-season="boreal">
+<body data-season="sculptural">
 
-<!-- [NUIT BORÉALE : CANCEL / TOILE VIVANTE DE PARTICULES DE GIVRE] -->
-<canvas id="borealSky" aria-hidden="true"></canvas>
+<!-- [GIVRE SCULPTURAL : FAISCEAU POLAIRE & MICRO-CRISTAUX (CANVAS 60FPS)] -->
+<canvas id="sculpturalBeamCanvas" aria-hidden="true"></canvas>
 
-<!-- [NUIT BORÉALE : BARRE D'ANNONCE CRISTALLINE] -->
-<aside class="boreal-topbar boreal-only" id="borealTopbar" role="region" aria-label="Temps de l'Avent et Espérance 2027">
-  <div class="boreal-topbar-inner">
-    <div class="boreal-topbar-left">
-      <svg class="boreal-star-mini" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-        <path d="M12 2L13.5 10.5L22 12L13.5 13.5L12 22L10.5 13.5L2 12L10.5 10.5Z"/>
-      </svg>
-      <span class="boreal-topbar-tag">Lumière &amp; Espérance</span>
-      <span class="boreal-topbar-text">« Une lumière a brillé dans la nuit » · Temps de l'Avent &amp; Espérance pour 2027</span>
-      <button type="button" class="boreal-topbar-cta" id="btnOpenPrayerFromTop">Déposer une intention de prière →</button>
+<!-- [GIVRE SCULPTURAL : BARRE HAUTE VERRE TAILLÉ] -->
+<aside class="sculpt-topbar sculpt-only" id="sculptTopbar" role="region" aria-label="Temps de l'Avent et Fin d'année">
+  <div class="sculpt-topbar-inner">
+    <div class="sculpt-topbar-content">
+      <span class="sculpt-chip mono">JEAN 1:5</span>
+      <span class="sculpt-topbar-quote">« La lumière luit dans les ténèbres, et les ténèbres ne l'ont point étouffée. »</span>
     </div>
-    <button type="button" class="boreal-topbar-close" id="btnCloseBorealTopbar" aria-label="Fermer ce bandeau">
+    <button type="button" class="sculpt-topbar-close" id="btnCloseSculptTopbar" aria-label="Fermer ce bandeau">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
     </button>
   </div>
@@ -872,29 +802,43 @@ body[data-season="boreal"] .boreal-dialog textarea:focus {
   <a href="#deposer">Poser ma brique ↓</a>
 </nav>
 
-<header class="hero boreal-reveal">
-  <!-- [NUIT BORÉALE : ÉTOILE GUIDE & POINT FOCAL DU HERO] -->
-  <div class="boreal-guide-badge boreal-only mono">
-    <svg class="boreal-guide-star" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-      <path d="M12 2L13.5 10.5L22 12L13.5 13.5L12 22L10.5 13.5L2 12L10.5 10.5Z"/>
-    </svg>
-    <span>Étoile du Matin · Temps de l'Avent &amp; Espérance 2027</span>
+<header class="hero">
+  <!-- [GIVRE SCULPTURAL : BADGE GÉOMÉTRIQUE] -->
+  <div class="sculpt-badge sculpt-only mono">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L13.5 10.5L22 12L13.5 13.5L12 22L10.5 13.5L2 12L10.5 10.5Z"/></svg>
+    <span>Éclat de l'Aube • Espérance 2027</span>
   </div>
 
   <div class="verse-banner mono">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M6 8h12"/></svg>
-    <span>« La lumière luit dans les ténèbres, et les ténèbres ne l’ont point arrêtée. » — Jean 1:5</span>
+    <span>« Si l’Éternel ne bâtit la maison, ceux qui la bâtissent travaillent en vain. » — Psaume 127:1</span>
   </div>
-  <h1><span>Projet</span><span>Ados</span></h1>
-  <p class="lede">« Bâtir ensemble, célébrer l’Emmanuel et ouvrir un chemin d’espérance pour notre jeunesse. »</p>
+  
+  <!-- [GIVRE SCULPTURAL : TYPOGRAPHIE CINÉTIQUE AVEC MASK REVEAL] -->
+  <h1>
+    <span class="sculpt-mask-wrap"><span class="sculpt-mask-text delay-1">Projet</span></span>
+    <span class="sculpt-mask-wrap"><span class="sculpt-mask-text delay-2">Ados</span></span>
+  </h1>
+  <p class="lede">
+    Une lumière <em>invincible</em> dans la nuit. Bâtir pour Dieu avec courage, pierre par pierre.
+  </p>
 </header>
 
-<section class="intro boreal-reveal">
+<section class="intro">
   <article>
     <p>On pourrait attendre qu’un jour quelqu’un décide de refaire la classe des ados. Mais soyons honnêtes : ça n’arrivera pas. Alors on le fait nous-mêmes, à notre rythme et avec ce que chacun peut mettre.</p>
     <p>Un coup de peinture, une enceinte qui ne grésille pas, des affiches qu’on a choisies, un coin où on a vraiment envie de s’asseoir. Chaque dépôt finance du vrai matériel, et tout est noté par la finance.</p>
   </article>
 </section>
+
+<!-- [GIVRE SCULPTURAL : SÉPARATEUR ARCHITECTURAL AVEC ÉTOILE EN ROTATION SCROLL] -->
+<div class="sculpt-divider sculpt-only" aria-hidden="true">
+  <div class="sculpt-divider-line"></div>
+  <svg class="sculpt-divider-star" id="sculptRotStar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+    <path d="M12 2L13.5 10.5L22 12L13.5 13.5L12 22L10.5 13.5L2 12L10.5 10.5Z"/>
+  </svg>
+  <div class="sculpt-divider-line"></div>
+</div>
 
 <section class="launchpad">
   <div class="launch-card">
@@ -947,28 +891,19 @@ body[data-season="boreal"] .boreal-dialog textarea:focus {
   </ul>
 </section>
 
-<!-- [NUIT BORÉALE : CARTE D'ESPÉRANCE & FOI 2027] -->
-<section class="boreal-callout boreal-only boreal-reveal spotlight-card" id="esperance">
-  <div class="boreal-callout-watermark" aria-hidden="true">
-    <svg width="180" height="180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.7">
-      <path d="M12 2L13.5 10.5L22 12L13.5 13.5L12 22L10.5 13.5L2 12L10.5 10.5Z"/>
-    </svg>
-  </div>
-  <span class="boreal-section-tag mono">✦ Promesse &amp; Avenir · 2027</span>
-  <blockquote class="boreal-verse-quote">
-    « Le peuple qui marchait dans les ténèbres a vu une grande lumière. Car un enfant nous est né, un fils nous est donné... on l’appellera Conseiller admirable, Dieu puissant, Père éternel, Prince de la paix. »
-    <footer class="mono" style="font-size:0.75rem; color:var(--boreal-cyan); margin-top:12px; font-style:normal;">— Ésaïe 9:1, 5 · Jérémie 29:11</footer>
+<!-- [GIVRE SCULPTURAL : MANIFESTE DE FIN D'ANNÉE & CAP SUR 2027] -->
+<section class="sculpt-manifesto sculpt-prism-card sculpt-only" id="esperance">
+  <span class="sculpt-chip mono" style="margin-bottom:18px; display:inline-block;">MANIFESTE • FOI &amp; NOUVELLE SAISON</span>
+  <blockquote class="sculpt-manifesto-quote">
+    « Le peuple qui marchait dans les ténèbres a vu une <em>grande lumière</em>. Car un enfant nous est né, un Fils nous est donné... et Il sera appelé <em>Prince de la Paix</em>. »
   </blockquote>
-  <p class="boreal-callout-p">
-    Dans le silence sacré de la nuit d’hiver, nous nous souvenons que toute grande œuvre commence par une humble étincelle de foi. En posant aujourd’hui chaque brique pour notre jeunesse, nous bâtissons un sanctuaire de lumière, d'écoute et de communion pour les générations de demain.
+  <p class="sculpt-manifesto-p">
+    Dans l’austérité glacée de l’hiver, la souveraineté de Dieu ne tremble pas : elle fend la nuit avec une autorité lumineuse et paisible. En bâtissant ce lieu pour notre jeunesse, nous déclarons que 2027 sera une saison féconde, enracinée dans la grâce, le courage et la vérité.
   </p>
   <div class="boreal-action-row">
-    <button type="button" class="boreal-btn-primary" id="btnOpenPrayerBoreal">
-      <span>Déposer une intention de prière pour 2027</span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </button>
-    <button type="button" class="boreal-btn-secondary" id="btnScrollToDepositBoreal">
-      Participer au projet ados ↓
+    <button type="button" class="sculpt-btn-primary" id="btnScrollToDepositSculpt">
+      <span>Poser ma brique pour le projet</span>
+      <span aria-hidden="true">↓</span>
     </button>
   </div>
 </section>
@@ -1130,16 +1065,13 @@ load();
 setInterval(load, 10000);
 
 /* ==========================================================================
-   INTERACTIVITÉ LÉGÈRE : THÈME SAISONNIER
-   ========================================================================== */
-/* ==========================================================================
-   MOTEUR CREATIVE FRONTEND : NUIT BORÉALE & LUMIÈRE DE L'INCARNATION (60 FPS)
+   MOTEUR CREATIVE FRONTEND : GIVRE SCULPTURAL & ÉCLAT DE L'AUBE (60 FPS)
    ========================================================================== */
 (function() {
-  if (document.body.getAttribute('data-season') !== 'boreal') return;
+  if (document.body.getAttribute('data-season') !== 'sculptural') return;
 
-  // 1. CIEL D'HIVER VIVANT : CANVAS & PARTICULES PARALLAXES (60 FPS)
-  const canvas = $('borealSky');
+  // 1. FAISCEAU POLAIRE INTERACTIF & CRISTAUX GÉOMÉTRIQUES (CANVAS)
+  const canvas = $('sculpturalBeamCanvas');
   if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const ctx = canvas.getContext('2d');
     let width, height, dpr;
@@ -1158,216 +1090,159 @@ setInterval(load, 10000);
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
-    // Suivi de la souris pour la parallaxe douce
     window.addEventListener('mousemove', e => {
       targetMouseX = (e.clientX / width - 0.5) * 2;
       targetMouseY = (e.clientY / height - 0.5) * 2;
     }, { passive: true });
 
-    // Génération des 65 étoiles & cristaux boréaux
-    const particles = Array.from({ length: 65 }, () => ({
+    // Micro-cristaux géométriques en suspension
+    const crystals = Array.from({ length: 55 }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      baseRadius: Math.random() * 1.4 + 0.6,
-      depth: Math.random() * 0.8 + 0.2, // Profondeur pour la parallaxe
-      speedY: Math.random() * 0.25 + 0.08,
-      speedX: (Math.random() - 0.5) * 0.1,
-      alpha: Math.random() * 0.6 + 0.2,
+      size: Math.random() * 1.6 + 0.6,
+      depth: Math.random() * 0.85 + 0.15,
+      speedY: Math.random() * 0.22 + 0.06,
+      speedX: (Math.random() - 0.5) * 0.08,
+      alpha: Math.random() * 0.55 + 0.25,
       phase: Math.random() * Math.PI * 2,
-      twinkleSpeed: Math.random() * 0.02 + 0.01,
-      isStar: Math.random() > 0.65 // Étoile géométrique à 4 branches
+      isStar: Math.random() > 0.5
     }));
 
-    function drawStar4(cx, cy, r, alpha) {
+    function drawSharpDiamond(cx, cy, r, alpha) {
       ctx.save();
-      ctx.strokeStyle = `rgba(186, 230, 253, ${alpha})`;
+      ctx.strokeStyle = `rgba(125, 211, 252, ${alpha})`;
       ctx.lineWidth = 1;
       ctx.beginPath();
-      // Tracé géométrique d'étoile à 4 branches
-      ctx.moveTo(cx, cy - r * 2.8);
-      ctx.lineTo(cx + r * 0.7, cy - r * 0.7);
-      ctx.lineTo(cx + r * 2.8, cy);
-      ctx.lineTo(cx + r * 0.7, cy + r * 0.7);
-      ctx.lineTo(cx, cy + r * 2.8);
-      ctx.lineTo(cx - r * 0.7, cy + r * 0.7);
-      ctx.lineTo(cx - r * 2.8, cy);
-      ctx.lineTo(cx - r * 0.7, cy - r * 0.7);
+      ctx.moveTo(cx, cy - r * 3);
+      ctx.lineTo(cx + r * 0.7, cy);
+      ctx.lineTo(cx, cy + r * 3);
+      ctx.lineTo(cx - r * 0.7, cy);
+      ctx.closePath();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(cx - r * 3, cy);
+      ctx.lineTo(cx, cy + r * 0.7);
+      ctx.lineTo(cx + r * 3, cy);
+      ctx.lineTo(cx, cy - r * 0.7);
       ctx.closePath();
       ctx.stroke();
       ctx.restore();
     }
 
-    let lastTime = 0;
-    function renderSky(time) {
+    function renderScene(time) {
       if (!isVisible) {
-        requestAnimationFrame(renderSky);
+        requestAnimationFrame(renderScene);
         return;
       }
 
-      // Amortissement lerp pour une parallaxe fluide
       smoothMouseX += (targetMouseX - smoothMouseX) * 0.04;
       smoothMouseY += (targetMouseY - smoothMouseY) * 0.04;
 
       ctx.clearRect(0, 0, width, height);
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.y += p.speedY;
-        p.x += p.speedX;
-        p.phase += p.twinkleSpeed;
+      // --- Rendu du faisceau oblique de lumière polaire ---
+      ctx.save();
+      const beamOriginX = width * 0.25 + smoothMouseX * 50;
+      const beamOriginY = -50 + smoothMouseY * 30;
+      const beamEndX = width * 0.85;
+      const beamEndY = height * 0.75;
 
-        if (p.y > height + 20) p.y = -20;
-        if (p.x > width + 20) p.x = -20;
-        if (p.x < -20) p.x = width + 20;
+      const beamGrad = ctx.createLinearGradient(beamOriginX, beamOriginY, beamEndX, beamEndY);
+      beamGrad.addColorStop(0, 'rgba(56, 189, 248, 0.18)');
+      beamGrad.addColorStop(0.35, 'rgba(125, 211, 252, 0.06)');
+      beamGrad.addColorStop(1, 'rgba(3, 7, 18, 0)');
 
-        // Calcul position avec parallaxe selon profondeur
-        const renderX = p.x + smoothMouseX * p.depth * 35;
-        const renderY = p.y + smoothMouseY * p.depth * 35;
-        const currentAlpha = Math.max(0.1, Math.min(1, p.alpha + Math.sin(p.phase) * 0.35));
+      ctx.fillStyle = beamGrad;
+      ctx.beginPath();
+      ctx.moveTo(beamOriginX - 180, beamOriginY);
+      ctx.lineTo(beamOriginX + 220, beamOriginY);
+      ctx.lineTo(beamEndX + 350, beamEndY + 300);
+      ctx.lineTo(beamEndX - 450, beamEndY + 300);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
 
-        if (p.isStar && p.depth > 0.5) {
-          drawStar4(renderX, renderY, p.baseRadius * 1.2, currentAlpha);
+      // --- Rendu des micro-cristaux ---
+      for (let i = 0; i < crystals.length; i++) {
+        const c = crystals[i];
+        c.y += c.speedY;
+        c.x += c.speedX;
+        c.phase += 0.015;
+
+        if (c.y > height + 20) c.y = -20;
+        if (c.x > width + 20) c.x = -20;
+        if (c.x < -20) c.x = width + 20;
+
+        const posX = c.x + smoothMouseX * c.depth * 30;
+        const posY = c.y + smoothMouseY * c.depth * 30;
+        const alpha = Math.max(0.1, Math.min(1, c.alpha + Math.sin(c.phase) * 0.3));
+
+        if (c.isStar && c.depth > 0.4) {
+          drawSharpDiamond(posX, posY, c.size * 1.1, alpha);
         } else {
           ctx.beginPath();
-          ctx.arc(renderX, renderY, p.baseRadius, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(240, 249, 255, ${currentAlpha})`;
-          ctx.shadowColor = 'rgba(125, 211, 252, 0.4)';
-          ctx.shadowBlur = 4;
+          ctx.arc(posX, posY, c.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(248, 250, 252, ${alpha})`;
+          ctx.shadowColor = 'rgba(56, 189, 248, 0.6)';
+          ctx.shadowBlur = 5;
           ctx.fill();
         }
       }
 
-      requestAnimationFrame(renderSky);
+      requestAnimationFrame(renderScene);
     }
-    requestAnimationFrame(renderSky);
+    requestAnimationFrame(renderScene);
 
     document.addEventListener('visibilitychange', () => {
       isVisible = !document.hidden;
     });
   }
 
-  // 2. EFFET SPOTLIGHT INTERACTIF SUR LES CARTES (REFLET MÉTALLIQUE SUIVANT LA SOURIS)
-  const spotlightCards = document.querySelectorAll('.spotlight-card');
-  spotlightCards.forEach(card => {
+  // 2. PRISME DE GLACE : SPOTLIGHT BORDURE AU SURVOL
+  const prismCards = document.querySelectorAll('.sculpt-prism-card');
+  prismCards.forEach(card => {
     card.addEventListener('pointermove', e => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      card.style.setProperty('--spotlight-x', `${x}px`);
-      card.style.setProperty('--spotlight-y', `${y}px`);
+      card.style.setProperty('--mouse-x', `${x}px`);
+      card.style.setProperty('--mouse-y', `${y}px`);
     }, { passive: true });
   });
 
-  // 3. SCROLL REVEAL CINÉMATIQUE (FLOU & TRANSLATION)
-  const revealElements = document.querySelectorAll('.boreal-reveal');
-  if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealElements.forEach(el => revealObserver.observe(el));
-  } else {
-    revealElements.forEach(el => el.classList.add('revealed'));
+  // 3. SÉPARATEUR ARCHITECTURAL : ROTATION DE L'ÉTOILE LIÉE AU SCROLL
+  const rotStar = $('sculptRotStar');
+  if (rotStar) {
+    window.addEventListener('scroll', () => {
+      const rot = (window.scrollY * 0.12) % 360;
+      rotStar.style.setProperty('--scroll-rot', `${rot}deg`);
+    }, { passive: true });
   }
 
-  // 4. GESTION DU BANDEAU HAUT & MODALE CRISTALLINE
-  const topbar = $('borealTopbar');
-  const closeTopbarBtn = $('btnCloseBorealTopbar');
-  if (sessionStorage.getItem('dismiss_boreal_topbar') === '1' && topbar) {
-    topbar.style.display = 'none';
+  // 4. GESTION DE LA BARRE HAUTE
+  const sculptTopbar = $('sculptTopbar');
+  const btnCloseSculpt = $('btnCloseSculptTopbar');
+  if (sessionStorage.getItem('dismiss_sculpt_topbar') === '1' && sculptTopbar) {
+    sculptTopbar.style.display = 'none';
   }
-  if (closeTopbarBtn && topbar) {
-    closeTopbarBtn.onclick = () => {
-      topbar.style.opacity = '0';
-      topbar.style.transform = 'translateY(-100%)';
-      setTimeout(() => { topbar.style.display = 'none'; }, 300);
-      sessionStorage.setItem('dismiss_boreal_topbar', '1');
+  if (btnCloseSculpt && sculptTopbar) {
+    btnCloseSculpt.onclick = () => {
+      sculptTopbar.style.opacity = '0';
+      sculptTopbar.style.transform = 'translateY(-100%)';
+      setTimeout(() => { sculptTopbar.style.display = 'none'; }, 250);
+      sessionStorage.setItem('dismiss_sculpt_topbar', '1');
     };
   }
 
-  // Défilements doux
-  const btnScrollDep = $('btnScrollToDepositBoreal');
+  // Défilement fluide vers le dépôt
+  const btnScrollDep = $('btnScrollToDepositSculpt');
   if (btnScrollDep) {
     btnScrollDep.onclick = () => {
       $('deposer')?.scrollIntoView({ behavior: 'smooth' });
     };
   }
-
-  // Modale de prière
-  const dialog = $('borealDialog');
-  const btnOpenPrayer = $('btnOpenPrayerBoreal');
-  const btnOpenPrayerFromTop = $('btnOpenPrayerFromTop');
-  const btnCloseDialog = $('btnCloseBorealDialog');
-  const submitPrayer = $('btnSubmitBorealPrayer');
-  const prayerInput = $('borealPrayerInput');
-  const prayerAck = $('borealPrayerAck');
-
-  function openPrayerModal() {
-    if (!dialog) return;
-    prayerAck.style.display = 'none';
-    prayerInput.value = '';
-    if (typeof dialog.showModal === 'function') dialog.showModal();
-    else dialog.setAttribute('open', '');
-  }
-
-  if (btnOpenPrayer) btnOpenPrayer.onclick = openPrayerModal;
-  if (btnOpenPrayerFromTop) btnOpenPrayerFromTop.onclick = openPrayerModal;
-  if (btnCloseDialog && dialog) {
-    btnCloseDialog.onclick = () => {
-      if (typeof dialog.close === 'function') dialog.close();
-      else dialog.removeAttribute('open');
-    };
-  }
-  if (dialog) {
-    dialog.addEventListener('click', e => {
-      if (e.target === dialog) dialog.close();
-    });
-  }
-  if (submitPrayer && prayerInput && prayerAck) {
-    submitPrayer.onclick = () => {
-      if (!prayerInput.value.trim()) return;
-      submitPrayer.disabled = true;
-      prayerAck.style.display = 'block';
-      setTimeout(() => {
-        submitPrayer.disabled = false;
-        setTimeout(() => {
-          if (dialog.open) dialog.close();
-        }, 1200);
-      }, 600);
-    };
-  }
 })();
 </script>
-
-<!-- [NUIT BORÉALE : MODALE DE RECUEILLEMENT & PRIÈRE CRISTALLINE] -->
-<dialog class="boreal-dialog boreal-only" id="borealDialog" aria-labelledby="borealDialogTitle">
-  <div class="boreal-dialog-head">
-    <h3 id="borealDialogTitle">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" style="color:var(--boreal-cyan);">
-        <path d="M12 2L13.5 10.5L22 12L13.5 13.5L12 22L10.5 13.5L2 12L10.5 10.5Z"/>
-      </svg>
-      <span>Confier une Intention pour 2027</span>
-    </h3>
-    <button type="button" class="boreal-topbar-close" id="btnCloseBorealDialog" aria-label="Fermer la fenêtre">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
-  </div>
-  <div class="boreal-dialog-body">
-    <p style="margin:0 0 16px; font-size:1.05rem; color:var(--boreal-silver); line-height:1.55;">
-      Dans le secret et l’intimité de la prière, déposez vos vœux, vos fardeaux ou vos actions de grâce pour l’année à venir. L'équipe pastorale et les jeunes porteront ces requêtes devant l’Éternel.
-    </p>
-    <textarea id="borealPrayerInput" placeholder="Mon sujet d'intercession ou de reconnaissance pour 2027..."></textarea>
-    <button type="button" class="boreal-btn-primary" style="width:100%; justify-content:center; margin-top:10px;" id="btnSubmitBorealPrayer">
-      Confier à la grâce de Dieu
-    </button>
-    <p id="borealPrayerAck" class="mono" style="display:none; color:var(--boreal-cyan); margin-top:14px; text-align:center; font-size:0.82rem; letter-spacing:0.08em;">
-      ✦ Votre intention a été recueillie. Que la paix du Christ garde votre cœur pour 2027.
-    </p>
-  </div>
-</dialog>
 </body>
 </html>
